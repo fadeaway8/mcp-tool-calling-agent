@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: agent-redis
+    ports:
+      - "6379:6379"
+
+  agent:
+    build: .
+    container_name: mcp-tool-agent
+    depends_on:
+      - redis
+    env_file:
+      - .env
+    environment:
+      - OLLAMA_HOST_OVERRIDE=http://host.docker.internal:11434
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

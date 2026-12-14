@@ -1,0 +1,278 @@
+{
+  "tools": [
+    {
+      "name": "get_alert_history",
+      "description": "查询最近服务的告警历史记录，支持按服务名或版本过滤。",
+      "roles": ["developer", "admin"],
+      "read_only": true,
+      "delay_ms": 0,
+      "parameters": {
+        "service": {"type": "string", "description": "服务名称", "required": true},
+        "version": {"type": "string", "description": "版本号", "required": false}
+      },
+      "response": "alerts: [2026-12-03 v1.1 auth-svc high_error_rate, 2026-12-04 v1.1 auth-svc timeout]"
+    },
+    {
+      "name": "acknowledge_alert",
+      "description": "确认并认领一条线上告警记录（写操作）。",
+      "roles": ["admin"],
+      "read_only": false,
+      "delay_ms": 0,
+      "parameters": {
+        "alert_id": {"type": "string", "description": "告警ID", "required": true}
+      },
+      "response": "alert acknowledged"
+    },
+    {
+      "name": "silence_alert",
+      "description": "静默指定告警规则一段时间（写操作）。",
+      "roles": ["admin"],
+      "read_only": false,
+      "delay_ms": 0,
+      "parameters": {
+        "rule_id": {"type": "string", "description": "规则ID", "required": true},
+        "minutes": {"type": "integer", "description": "静默分钟数", "required": true}
+      },
+      "response": "alert silenced"
+    },
+    {
+      "name": "search_trace_logs",
+      "description": "检索分布式链路追踪中的异常 Span 和报错堆栈。",
+      "roles": ["developer", "admin"],
+      "read_only": true,
+      "delay_ms": 0,
+      "parameters": {
+        "service": {"type": "string", "description": "服务名", "required": true},
+        "status": {"type": "string", "description": "状态过滤", "required": false}
+      },
+      "response": "traces: 2 slow spans in auth-middleware (>1200ms)"
+    },
+    {
+      "name": "get_slo_burn_rate",
+      "description": "获取服务 SLO 错误预算消耗速率。",
+      "roles": ["developer", "admin"],
+      "read_only": true,
+      "delay_ms": 0,
+      "parameters": {
+        "service": {"type": "string", "description": "服务名", "required": true}
+      },
+      "response": "burn_rate=1.8x (warning threshold 2.0x)"
+    },
+    {
+      "name": "list_deployments",
+      "description": "列出 Kubernetes 集群中各服务的当前版本与副本数。",
+      "roles": ["viewer", "developer", "admin"],
+      "read_only": true,
+      "delay_ms": 0,
+      "parameters": {
+        "namespace": {"type": "string", "description": "命名空间", "required": false}
+      },
+      "response": "deployments: api-gateway=v2.0(3/3), auth-svc=v2.0(2/2)"
+    },
+    {
+      "name": "get_pod_status",
+      "description": "查看指定命名空间下 Pod 的运行状态与重启次数。",
+      "roles": ["developer", "admin"],
+      "read_only": true,
+      "delay_ms": 0,
+      "parameters": {
+        "pod_prefix": {"type": "string", "description": "Pod前缀", "required": true}
+      },
+      "response": "pods: all Running, restarts=0"
+    },
+    {
+      "name": "rollback_deployment",
+      "description": "将指定服务回滚到上一个稳定版本（高危写操作）。",
+      "roles": ["admin"],
+      "read_only": false,
+      "delay_ms": 0,
+      "parameters": {
+        "service": {"type": "string", "description": "服务名", "required": true},
+        "revision": {"type": "string", "description": "目标版本", "required": true}
+      },
+      "response": "rollback triggered"
+    },
+    {
+      "name": "scale_service",
+      "description": "调整指定服务的副本数量（写操作）。",
+      "roles": ["admin"],
+      "read_only": false,
+      "delay_ms": 0,
+      "parameters": {
+        "service": {"type": "string", "description": "服务名", "required": true},
+        "replicas": {"type": "integer", "description": "副本数", "required": true}
+      },
+      "response": "scaled replicas updated"
+    },
+    {
+      "name": "get_cluster_quota",
+      "description": "查询当前集群 CPU 和内存资源配额使用率。",
+      "roles": ["viewer", "developer", "admin"],
+      "read_only": true,
+      "delay_ms": 0,
+      "parameters": {
+        "cluster": {"type": "string", "description": "集群名称", "required": false}
+      },
+      "response": "cpu_used=42%, memory_used=58%"
+    },
+    {
+      "name": "get_api_quota",
+      "description": "查询账号的 API 调用额度与剩余速率限制。",
+      "roles": ["viewer", "developer", "admin"],
+      "read_only": true,
+      "delay_ms": 0,
+      "parameters": {
+        "account_id": {"type": "string", "description": "账号ID", "required": true}
+      },
+      "response": "remaining_quota=9500/10000"
+    },
+    {
+      "name": "list_invoices",
+      "description": "获取云资源月度账单列表。",
+      "roles": ["admin"],
+      "read_only": true,
+      "delay_ms": 0,
+      "parameters": {
+        "month": {"type": "string", "description": "月份YYYY-MM", "required": true}
+      },
+      "response": "invoices: 2026-12 total=$412.50"
+    },
+    {
+      "name": "estimate_token_cost",
+      "description": "根据输入输出 Token 数量估算大模型调用费用。",
+      "roles": ["developer", "admin"],
+      "read_only": true,
+      "delay_ms": 0,
+      "parameters": {
+        "prompt_tokens": {"type": "integer", "description": "输入Token数", "required": true},
+        "completion_tokens": {"type": "integer", "description": "输出Token数", "required": true}
+      },
+      "response": "estimated_cost_usd=0.012"
+    },
+    {
+      "name": "get_user_role",
+      "description": "查询平台用户的权限角色和所属部门。",
+      "roles": ["admin"],
+      "read_only": true,
+      "delay_ms": 0,
+      "parameters": {
+        "username": {"type": "string", "description": "用户名", "required": true}
+      },
+      "response": "user role=developer, team=platform"
+    },
+    {
+      "name": "list_audit_events",
+      "description": "检索敏感操作和权限变更的审计日志。",
+      "roles": ["admin"],
+      "read_only": true,
+      "delay_ms": 0,
+      "parameters": {
+        "actor": {"type": "string", "description": "操作人", "required": false}
+      },
+      "response": "audit_events: 0 unauthorized modifications"
+    },
+    {
+      "name": "rotate_api_key",
+      "description": "轮换指定服务的访问密钥（写操作）。",
+      "roles": ["admin"],
+      "read_only": false,
+      "delay_ms": 0,
+      "parameters": {
+        "key_name": {"type": "string", "description": "密钥名称", "required": true}
+      },
+      "response": "api key rotated"
+    },
+    {
+      "name": "search_tickets",
+      "description": "按关键词搜索客户工单记录。",
+      "roles": ["developer", "admin"],
+      "read_only": true,
+      "delay_ms": 0,
+      "parameters": {
+        "keyword": {"type": "string", "description": "关键词", "required": true}
+      },
+      "response": "tickets: [TK-1024 timeout on v1.1]"
+    },
+    {
+      "name": "get_customer_sla",
+      "description": "查询企业客户的 SLA 承诺可用率等级。",
+      "roles": ["developer", "admin"],
+      "read_only": true,
+      "delay_ms": 0,
+      "parameters": {
+        "customer_id": {"type": "string", "description": "客户ID", "required": true}
+      },
+      "response": "sla_target=99.95%"
+    },
+    {
+      "name": "update_ticket_status",
+      "description": "更新客户工单的处理状态（写操作）。",
+      "roles": ["admin"],
+      "read_only": false,
+      "delay_ms": 0,
+      "parameters": {
+        "ticket_id": {"type": "string", "description": "工单ID", "required": true},
+        "status": {"type": "string", "description": "新状态", "required": true}
+      },
+      "response": "ticket updated"
+    },
+    {
+      "name": "check_cache_health",
+      "description": "检查 Redis 缓存命中率、连接数与内存使用情况。",
+      "roles": ["viewer", "developer", "admin"],
+      "read_only": true,
+      "delay_ms": 0,
+      "parameters": {
+        "cluster": {"type": "string", "description": "缓存集群名", "required": false}
+      },
+      "response": "redis_health: status=UP, hit_rate=97.4%"
+    },
+    {
+      "name": "export_csv_report",
+      "description": "将统计摘要导出为临时 CSV 文件（写操作）。",
+      "roles": ["admin"],
+      "read_only": false,
+      "delay_ms": 0,
+      "parameters": {
+        "report_name": {"type": "string", "description": "报表名", "required": true}
+      },
+      "response": "csv report exported"
+    },
+    {
+      "name": "delay_echo",
+      "description": "异步延迟测试工具：等待指定毫秒数后返回回显内容，用于并发调度基准测试。",
+      "roles": ["viewer", "developer", "admin"],
+      "read_only": true,
+      "delay_ms": 150,
+      "parameters": {
+        "label": {"type": "string", "description": "测试标签", "required": true},
+        "delay_ms": {"type": "integer", "description": "模拟异步耗时(毫秒)", "required": false}
+      },
+      "response": "echo_ok"
+    },
+    {
+      "name": "delay_compute",
+      "description": "异步固定延迟计算桩：用于验证并发执行和超时行为的只读测试工具。",
+      "roles": ["developer", "admin"],
+      "read_only": true,
+      "delay_ms": 150,
+      "parameters": {
+        "task_id": {"type": "string", "description": "任务ID", "required": true},
+        "delay_ms": {"type": "integer", "description": "模拟耗时(毫秒)", "required": false}
+      },
+      "response": "compute_ok"
+    },
+    {
+      "name": "write_audit_note",
+      "description": "写入一条审计备注记录（只执行一次的写操作，不允许超时后自动重试）。",
+      "roles": ["admin"],
+      "read_only": false,
+      "delay_ms": 50,
+      "parameters": {
+        "note": {"type": "string", "description": "备注内容", "required": true},
+        "delay_ms": {"type": "integer", "description": "模拟耗时(毫秒)", "required": false}
+      },
+      "response": "audit_note_written"
+    }
+  ]
+}

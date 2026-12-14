@@ -1,0 +1,40 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.env.local
+*.pem
+*.key
+credentials*.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Data & Eval artifacts (regenerated locally)
+data/
+demo_data/
+artifacts/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Kubernetes secrets (if ever exported to file)
+k8s/*.env
+# Local test outputs and personal training state
+.test-tmp/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+mcp-tool-calling-agent-working-phase/interview-training/
